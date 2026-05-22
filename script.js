@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-function updateViewVisibility() {
+    function updateViewVisibility() {
         const appView = document.getElementById('app-view');
         if (appView) {
             appView.style.display = 'block';
