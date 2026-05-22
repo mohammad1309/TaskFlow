@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Premium Productivity App</title>
+    <meta name="description"
+        content="Elevate your daily focus, organize your tasks, and stream line your workflow with TaskFlow.">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        // Initialize theme instantly before body render to avoid flash of light/dark theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+
+<body>
+    <!-- Floating Background Glow Spheres -->
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+    <div class="glow-sphere glow-3"></div>
+    <div class="glow-sphere glow-4"></div>
+
+    <!-- Floating Particles -->
+    <div class="bg-particles-container">
+        <div class="particle p-1"></div>
+        <div class="particle p-2"></div>
+        <div class="particle p-3"></div>
+        <div class="particle p-4"></div>
+        <div class="particle p-5"></div>
+        <div class="particle p-6"></div>
+        <div class="particle p-7"></div>
+        <div class="particle p-8"></div>
+    </div>
+
+    <div class="container dashboard-layout">
+        <!-- Sidebar overlay backdrop for mobile collapse tapping -->
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- LEFT SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-container">
+                    <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M8 16C8 11.5817 11.5817 8 16 8C20.4183 8 24 11.5817 24 16C24 20.4183 20.4183 24 16 24"
+                            stroke="url(#brand-grad)" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M13 16L16 19L23 10" stroke="url(#brand-grad)" stroke-width="3.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span class="brand-name" style="font-size: 1.65rem;">Task<span
+                            class="brand-highlight">Flow</span></span>
+                </div>
+
+                <!-- User welcoming profile section -->
+                <div class="user-profile-section">
+                    <div id="user-avatar" class="user-avatar">U</div>
+                    <div class="user-details">
+                        <span class="user-welcome-label">Workspace</span>
+                        <span id="user-profile-name" class="user-profile-name">Guest</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="sidebar-nav">
+                    <button id="nav-dashboard" class="nav-item active" onclick="switchDashboardView('dashboard')">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button id="nav-completed" class="nav-item" onclick="switchDashboardView('completed')">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Completed
+                    </button>
+                    <button id="nav-pending" class="nav-item" onclick="switchDashboardView('pending')">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Pending
+                    </button>
+                    <button id="nav-analytics" class="nav-item" onclick="switchDashboardView('analytics')">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        Analytics
+                    </button>
+                    <button id="nav-settings" class="nav-item" onclick="switchDashboardView('settings')">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Settings
+                    </button>
+                </nav>
+
+                <!-- Category Filters Section -->
+                <div class="sidebar-section-title">Categories</div>
+                <nav class="sidebar-nav category-filters">
+                    <button id="cat-all" class="nav-item active" onclick="switchCategoryFilter('all')">
+                        <span class="category-dot all"></span>
+                        All Tasks
+                    </button>
+                    <button id="cat-Personal" class="nav-item" onclick="switchCategoryFilter('Personal')">
+                        <span class="category-dot personal"></span>
+                        Personal
+                    </button>
+                    <button id="cat-Work" class="nav-item" onclick="switchCategoryFilter('Work')">
+                        <span class="category-dot work"></span>
+                        Work
+                    </button>
+                    <button id="cat-Study" class="nav-item" onclick="switchCategoryFilter('Study')">
+                        <span class="category-dot study"></span>
+                        Study
+                    </button>
+                    <button id="cat-Health" class="nav-item" onclick="switchCategoryFilter('Health')">
+                        <span class="category-dot health"></span>
+                        Health
+                    </button>
+                </nav>
+            </div>
+
+        </aside>
+
+        <!-- RIGHT MAIN WORKSPACE SECTION -->
+        <main class="main-content">
+            <div id="app-view" class="main-workspace" style="display: none;">
+                <header class="workspace-header">
+                    <div class="workspace-title-wrapper">
+                        <!-- Mobile Hamburger icon trigger -->
+                        <button id="hamburger-btn" class="hamburger-btn" aria-label="Open Navigation"
+                            title="Open Navigation">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <h1 id="workspace-title" class="workspace-title">My Dashboard</h1>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span id="user-display" class="premium-badge user-badge" style="cursor: default;">Welcome</span>
+                        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Theme">
+                            <svg id="theme-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- DYNAMIC VIEW CONTENTS -->
+
+                <!-- View 1: Tasks Container -->
+                <div id="task-section">
+                    <form id="todo-form" class="todo-form-container">
+                        <div class="input-row">
+                            <input type="text" id="todo-input" placeholder="Add a new task..." autocomplete="off">
+                            <button type="submit" id="add-btn">Add Task</button>
+                        </div>
+                        <div class="form-controls-row">
+                            <div class="control-select-group">
+                                <label for="todo-category" class="control-label">Category</label>
+                                <select id="todo-category" class="glass-select">
+                                    <option value="Personal">Personal</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Study">Study</option>
+                                    <option value="Health">Health</option>
+                                </select>
+                            </div>
+                            <div class="control-select-group">
+                                <label for="todo-priority" class="control-label">Priority</label>
+                                <select id="todo-priority" class="glass-select">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <span class="stat-label">Total Tasks</span>
+                            <span id="total-tasks" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Completed</span>
+                            <span id="completed-tasks" class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Controls Toolbar -->
+                    <div class="task-controls-bar">
+                        <div class="search-wrapper">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="search-input" placeholder="Search tasks..." autocomplete="off">
+                            <button type="button" id="clear-search-btn" class="clear-search-btn"
+                                aria-label="Clear search" title="Clear Search">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="filter-selects-group">
+                            <div class="select-wrapper">
+                                <select id="filter-status" class="glass-select" title="Filter by Status">
+                                    <option value="dashboard">All Statuses</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="filter-category" class="glass-select" title="Filter by Category">
+                                    <option value="all">All Categories</option>
+                                    <option value="Personal">Personal</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Study">Study</option>
+                                    <option value="Health">Health</option>
+                                </select>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="sort-select" class="glass-select" title="Sort Order">
+                                    <option value="manual">Manual Sort</option>
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul id="todo-list" class="todo-list">
+                        <!-- Tasks will be dynamically added here -->
+                    </ul>
+                </div>
+
+                <!-- View 3: Analytics Container -->
+                <div id="analytics-section" class="analytics-grid" style="display: none;">
+                    <!-- Highlight Panel: Progress and Streak -->
+                    <div class="analytics-highlight-row">
+                        <!-- Card 1: Progress Ring -->
+                        <div class="analytics-card progress-card">
+                            <h3>Completion Progress</h3>
+                            <div class="progress-ring-container">
+                                <div class="progress-ring-wrapper">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <defs>
+                                            <linearGradient id="progress-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#6366f1" />
+                                                <stop offset="100%" stop-color="#a855f7" />
+                                            </linearGradient>
+                                        </defs>
+                                        <circle class="progress-ring-bg" stroke-width="8" fill="transparent" r="50"
+                                            cx="60" cy="60" />
+                                        <circle id="progress-circle" class="progress-ring-circle"
+                                            stroke="url(#progress-ring-grad)" stroke-width="8" fill="transparent" r="50"
+                                            cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                                    </svg>
+                                    <div class="progress-ring-text" id="analytics-percentage">0%</div>
+                                </div>
+                                <div class="progress-info">
+                                    <span id="analytics-progress-label">No tasks added yet.</span>
+                                    <p id="analytics-motivational-text">Create tasks to track your progress!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Streak Card -->
+                        <div class="analytics-card streak-card">
+                            <h3>Productivity Streak</h3>
+                            <div class="streak-wrapper">
+                                <div class="streak-flame-container">
+                                    <svg class="streak-flame-icon" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div class="streak-info">
+                                    <span class="streak-number" id="analytics-streak-count">0</span>
+                                    <span class="streak-label">Days Streak</span>
+                                    <p class="streak-motivational" id="analytics-streak-text">Complete tasks daily to
+                                        start a streak!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Panel 2: Daily Stats & Chart -->
+                    <div class="analytics-details-row">
+                        <!-- Grid Panel 1: Stats Grid -->
+                        <div class="analytics-card stats-card">
+                            <h3>Daily Indicators</h3>
+                            <div class="indicator-grid">
+                                <div class="indicator-box">
+                                    <span class="indicator-title">Completed Today</span>
+                                    <span id="analytics-completed-today" class="indicator-value">0</span>
+                                </div>
+                                <div class="indicator-box">
+                                    <span class="indicator-title">Created Today</span>
+                                    <span id="analytics-created-today" class="indicator-value">0</span>
+                                </div>
+                                <div class="indicator-box">
+                                    <span class="indicator-title">Top Category</span>
+                                    <span id="analytics-top-category" class="indicator-value">-</span>
+                                </div>
+                                <div class="indicator-box">
+                                    <span class="indicator-title">Completion Rate</span>
+                                    <span id="analytics-completion-rate" class="indicator-value">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid Panel 2: Comparison Chart -->
+                        <div class="analytics-card chart-card">
+                            <h3>Tasks Distribution</h3>
+                            <p class="chart-subtitle">Completed vs Pending comparison</p>
+                            <div class="chart-columns-container">
+                                <div class="chart-column-wrapper">
+                                    <div class="chart-column-bar completed">
+                                        <div id="bar-completed" class="bar-fill" style="height: 0%;">
+                                            <span class="bar-tooltip" id="tooltip-completed">0 completed</span>
+                                        </div>
+                                    </div>
+                                    <span class="chart-column-label">Completed</span>
+                                </div>
+                                <div class="chart-column-wrapper">
+                                    <div class="chart-column-bar pending">
+                                        <div id="bar-pending" class="bar-fill" style="height: 0%;">
+                                            <span class="bar-tooltip" id="tooltip-pending">0 pending</span>
+                                        </div>
+                                    </div>
+                                    <span class="chart-column-label">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View 2: Settings Container -->
+                <div id="settings-section" class="settings-grid" style="display: none;">
+                    <div class="settings-card">
+                        <h3>
+                            <svg stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                            Account Settings
+                        </h3>
+                        <p>View your active profile information and workspace parameters.</p>
+                        <div class="settings-row">
+                            <span class="settings-row-label">Username</span>
+                            <span id="settings-username" class="settings-row-value">-</span>
+                        </div>
+                        <div class="settings-row">
+                            <span class="settings-row-label">Workspace Status</span>
+                            <span class="settings-row-value" style="color: var(--primary-color); font-weight: bold;">Pro
+                                tier active</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>
+                            <svg stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                </path>
+                            </svg>
+                            Workspace Cleanse
+                        </h3>
+                        <p>Permanently remove all tasks from your active workspace. This operation is immediate and
+                            cannot be undone.</p>
+                        <button id="clear-workspace-btn" class="clear-btn">Clear Workspace</button>
+                    </div>
+                </div>
+
+                <!-- Minimal Footer -->
+                <footer class="app-footer">
+                    <div class="footer-divider"></div>
+                    <div class="footer-content">
+                        <p>© <span id="footer-year">2026</span> TaskFlow. All rights reserved.</p>
+                        <p>Developed with passion by <span class="footer-author">Mohammad Ayaan Sheikh</span></p>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

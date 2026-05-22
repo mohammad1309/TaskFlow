@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — TaskFlow</title>
+    <meta name="description" content="Register a new free TaskFlow account and start organizing your tasks dynamically.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        // Initialize theme instantly before body render to avoid flash of light/dark theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+    <!-- Floating Background Glow Spheres -->
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+    <div class="glow-sphere glow-3"></div>
+    <div class="glow-sphere glow-4"></div>
+
+    <!-- Floating Particles -->
+    <div class="bg-particles-container">
+        <div class="particle p-1"></div>
+        <div class="particle p-2"></div>
+        <div class="particle p-3"></div>
+        <div class="particle p-4"></div>
+        <div class="particle p-5"></div>
+        <div class="particle p-6"></div>
+        <div class="particle p-7"></div>
+        <div class="particle p-8"></div>
+    </div>
+
+    <div class="container">
+        <!-- AUTHENTICATION CARD PANEL (Signup view) -->
+        <div id="auth-view" class="todo-app auth-card card-enter-right">
+            <header class="auth-header">
+                <div class="logo-container" style="justify-content: center; margin-bottom: 12px;">
+                    <svg class="logo-icon" width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="brand-grad-auth" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M8 16C8 11.5817 11.5817 8 16 8C20.4183 8 24 11.5817 24 16C24 20.4183 20.4183 24 16 24" stroke="url(#brand-grad-auth)" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M13 16L16 19L23 10" stroke="url(#brand-grad-auth)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="brand-name">Task<span class="brand-highlight">Flow</span></span>
+                </div>
+                <p class="brand-tagline" style="text-align: center;">Get organized, get more done.</p>
+            </header>
+
+            <!-- Signup Form -->
+<form id="signup-form" class="auth-form" novalidate>
+    <div class="form-group">
+        <label for="signup-username" class="form-label">Username</label>
+        <input type="text" id="signup-username" class="auth-input" placeholder="Min 4 characters" autocomplete="username" required>
+        <div id="username-msg" class="validation-msg"></div>
+    </div>
+    <div class="form-group">
+        <label for="signup-email" class="form-label">Email</label>
+        <input type="email" id="signup-email" class="auth-input" placeholder="you@example.com" autocomplete="email" required>
+        <div id="email-msg" class="validation-msg"></div>
+    </div>
+    <div class="form-group">
+        <label for="signup-password" class="form-label">Password</label>
+        <div class="password-wrapper">
+            <input type="password" id="signup-password" class="auth-input password-field" placeholder="Min 8 characters" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" id="toggle-password" aria-label="Toggle Password Visibility">
+                <svg class="eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" width="20" height="20">
+                    <path class="eye-open" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path class="eye-open" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <path class="eye-closed" style="display: none;" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18" />
+                </svg>
+            </button>
+        </div>
+        <div id="password-msg" class="validation-msg"></div>
+        <div id="password-strength" class="strength-meter">
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+        </div>
+    </div>
+    <div id="signup-error" class="error-container"></div>
+    <button type="submit" class="auth-submit-btn">Register Free Account</button>
+</form>
+
+            <a id="to-login" class="auth-switch-link">Already have an account? <span>Sign In</span></a>
+        </div>
+
+        <!-- Minimal Footer -->
+        <footer class="app-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <p>© <span id="footer-year">2026</span> TaskFlow. All rights reserved.</p>
+                <p>Built for the future of productivity.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="signup.js"></script>
+</body>
+</html>
